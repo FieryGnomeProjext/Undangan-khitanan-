@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Walimatul Khitan - Akmal Zuhair Nazwan</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display, Cormorant Garamond, Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            950: '#0F291E',
+                            900: '#1B4332',
+                            800: '#2D6A4F',
+                            700: '#40916C',
+                            100: '#D8F3DC',
+                            50: '#F1F8F4',
+                        },
+                        cream: {
+                            50: '#FDFBF7',
+                            100: '#F8F5F0',
+                            200: '#EFEAE0',
+                            300: '#E2D9C8',
+                        },
+                        gold: {
+                            400: '#DFBE53',
+                            500: '#C9A227',
+                            600: '#A6831B',
+                            100: '#FBF3D5',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', '"Cormorant Garamond"', 'serif'],
+                        display: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Background pattern geometris Islami halus */
+        .bg-islamic-pattern {
+            background-color: #F8F5F0;
+            background-image: radial-gradient(#C9A227 0.7px, transparent 0.7px), radial-gradient(#1B4332 0.7px, #F8F5F0 0.7px);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+            background-blend-mode: multiply;
+        }
+        .bg-emerald-pattern {
+            background-color: #1B4332;
+            background-image: radial-gradient(rgba(201, 162, 39, 0.16) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Animasi Cover */
+        #cover-screen {
+            transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
+        }
+        #cover-screen.hidden-cover {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Ornamen garis emas */
+        .gold-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        .gold-divider::before,
+        .gold-divider::after {
+            content: '';
+            height: 1px;
+            width: 56px;
+            background: linear-gradient(90deg, transparent, #C9A227, transparent);
+        }
+
+        /* Custom scrollbar untuk daftar tamu */
+        .guest-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .guest-scroll::-webkit-scrollbar-track {
+            background: #F8F5F0;
+            border-radius: 10px;
+        }
+        .guest-scroll::-webkit-scrollbar-thumb {
+            background: #C9A227;
+            border-radius: 10px;
+        }
+
+        /* Toast notification */
+        #toast {
+            transition: all 0.35s ease;
+        }
+    </style>
+</head>
+<body class="bg-cream-100 text-emerald-950 font-sans antialiased overflow-x-hidden selection:bg-gold-100 selection:text-emerald-900">
+
+    <!-- Toast Notification (Pengganti alert) -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[100] opacity-0 pointer-events-none translate-y-[-20px] px-5 py-3 rounded-2xl shadow-xl bg-emerald-900 text-cream-50 border border-gold-500/40 flex items-center gap-3 text-sm font-medium max-w-[90vw]">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-gold-400 text-base"></i>
+        <span id="toast-message">Pesan notifikasi</span>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 1. LAYAR SAMPUL (COVER) INTERAKTIF         -->
+    <!-- ========================================== -->
+    <div id="cover-screen" class="fixed inset-0 z-50 bg-emerald-pattern flex flex-col items-center justify-center p-6 text-center text-cream-50">
+        <!-- Bingkai Ornamen Sudut -->
+        <div class="absolute inset-4 sm:inset-6 border border-gold-500/35 rounded-3xl pointer-events-none"></div>
+        <div class="absolute inset-5 sm:inset-8 border border-gold-500/20 rounded-[22px] pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-md w-full flex flex-col items-center">
+            <!-- Ornamen Atas (SVG Geometris Bintang 8) -->
+            <div class="mb-5 text-gold-400 animate-pulse" style="animation-duration: 3.5s;">
+                <svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M32 4L39.5 16.5L54 14L51.5 28.5L64 36L51.5 43.5L54 58L39.5 55.5L32 68L24.5 55.5L10 58L12.5 43.5L0 36L12.5 28.5L10 14L24.5 16.5L32 4Z" transform="scale(0.85) translate(5, 0)" stroke="currentColor" stroke-width="1.5" fill="rgba(201,162,39,0.12)"/>
+                    <circle cx="32" cy="31" r="10" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M32 23V39M24 31H40" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <p class="uppercase tracking-[0.28em] text-xs text-gold-400 font-semibold mb-2">Undangan Walimatul Khitan</p>
+            <h1 class="font-serif text-4xl sm:text-5xl font-bold text-cream-50 leading-tight mb-3">
+                Akmal Zuhair<br><span class="text-gold-400 italic font-semibold">Nazwan</span>
+            </h1>
+
+            <div class="gold-divider my-4">
+                <i class="fa-solid fa-diamond text-[10px] text-gold-400"></i>
+            </div>
+
+            <p class="text-sm text-cream-200 mb-6 flex items-center justify-center gap-2">
+                <i class="fa-regular fa-calendar text-gold-400"></i>
+                Sabtu, 26 Desember 2026
+            </p>
+
+            <!-- Kartu Sapaan Tamu -->
+            <div class="w-full bg-emerald-950/60 backdrop-blur-sm border border-gold-500/35 rounded-2xl p-5 mb-8 shadow-lg">
+                <p class="text-xs uppercase tracking-widest text-cream-300 mb-1">Kepada Yth.</p>
+                <p id="cover-guest-name" class="font-serif text-xl sm:text-2xl text-gold-400 font-semibold break-words">
+                    Bapak/Ibu/Saudara/i
+                </p>
+                <p class="text-xs text-cream-200 mt-1">Di Tempat</p>
+            </div>
+
+            <!-- Tombol Buka Undangan -->
+            <button id="open-invitation-btn" type="button" class="group relative inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-gold-500 via-gold-400 to-gold-500 text-emerald-950 font-bold text-sm tracking-wide shadow-[0_10px_25px_-5px_rgba(201,162,39,0.5)] hover:shadow-[0_15px_30px_-5px_rgba(201,162,39,0.7)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-300">
+                <i class="fa-regular fa-envelope-open text-base transition-transform group-hover:-translate-y-0.5"></i>
+                <span>Buka Undangan</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- KONTEN UTAMA UNDANGAN                      -->
+    <!-- ========================================== -->
+    <main id="main-content" class="max-w-lg mx-auto bg-cream-50 min-h-screen shadow-2xl border-x border-cream-200 relative pb-24">
+
+        <!-- Header Hero Section -->
+        <section class="relative bg-emerald-pattern text-cream-50 pt-14 pb-16 px-6 text-center rounded-b-[2.5rem] shadow-lg overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-gold-600 via-gold-400 to-gold-600"></div>
+            
+            <p class="font-display italic text-xl text-gold-400 mb-3">Assalamu’alaikum Warahmatullahi Wabarakatuh</p>
+            <p class="uppercase tracking-[0.25em] text-[11px] font-semibold text-cream-200 mb-2">Walimatul Khitan</p>
+            
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold leading-snug text-cream-50 mb-4">
+                Akmal Zuhair <span class="text-gold-400">Nazwan</span>
+            </h2>
+
+            <div class="gold-divider mb-6">
+                <i class="fa-solid fa-star-and-crescent text-xs text-gold-400"></i>
+            </div>
+
+            <!-- Sapaan Dinamis -->
+            <div class="inline-block bg-emerald-950/45 border border-gold-500/30 rounded-2xl px-5 py-3 mb-5">
+                <p class="text-[11px] uppercase tracking-wider text-cream-300">Yth. Bapak/Ibu/Saudara/i</p>
+                <p id="hero-guest-name" class="font-serif text-lg text-gold-400 font-semibold">Di Tempat</p>
+            </div>
+
+            <p class="text-sm text-cream-100/90 leading-relaxed max-w-sm mx-auto">
+                Dengan segala kerendahan hati, kami mengundang Bapak/Ibu/Saudara/i dan teman-teman untuk menghadiri acara:
+            </p>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 2. HITUNG MUNDUR (COUNTDOWN TIMER)         -->
+        <!-- ========================================== -->
+        <section class="px-5 -mt-8 relative z-20">
+            <div class="bg-white rounded-3xl shadow-md border border-cream-200 p-5 text-center">
+                <p class="text-[11px] uppercase tracking-[0.2em] text-emerald-800 font-semibold mb-3">Menuju Hari Bahagia</p>
+                <div class="grid grid-cols-4 gap-2.5">
+                    <div class="bg-emerald-50 border border-emerald-100 rounded-2xl py-3 px-1">
+                        <span id="cd-days" class="block font-serif text-2xl sm:text-3xl font-bold text-emerald-900">00</span>
+                        <span class="text-[10px] uppercase tracking-wider text-emerald-700 font-semibold">Hari</span>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-100 rounded-2xl py-3 px-1">
+                        <span id="cd-hours" class="block font-serif text-2xl sm:text-3xl font-bold text-emerald-900">00</span>
+                        <span class="text-[10px] uppercase tracking-wider text-emerald-700 font-semibold">Jam</span>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-100 rounded-2xl py-3 px-1">
+                        <span id="cd-minutes" class="block font-serif text-2xl sm:text-3xl font-bold text-emerald-900">00</span>
+                        <span class="text-[10px] uppercase tracking-wider text-emerald-700 font-semibold">Menit</span>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-100 rounded-2xl py-3 px-1">
+                        <span id="cd-seconds" class="block font-serif text-2xl sm:text-3xl font-bold text-gold-600">00</span>
+                        <span class="text-[10px] uppercase tracking-wider text-emerald-700 font-semibold">Detik</span>
+                    </div>
+                </div>
+                <p id="cd-status" class="text-xs text-emerald-700 mt-3 hidden font-medium"></p>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 3. KARTU INFORMASI ACARA                   -->
+        <!-- ========================================== -->
+        <section id="acara" class="px-5 pt-10 pb-6">
+            <div class="text-center mb-6">
+                <p class="uppercase tracking-[0.25em] text-[11px] font-semibold text-gold-600 mb-1">Rangkaian Acara</p>
+                <h3 class="font-serif text-2xl font-bold text-emerald-900">Khitanan Akmal Zuhair Nazwan</h3>
+                <div class="gold-divider mt-2">
+                    <i class="fa-solid fa-diamond text-[8px] text-gold-500"></i>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-sm border border-gold-500/30 p-6 space-y-5 relative overflow-hidden">
+                <!-- Sudut dekoratif -->
+                <div class="absolute top-0 right-0 w-24 h-24 bg-gold-100/40 rounded-bl-full pointer-events-none"></div>
+
+                <!-- Tanggal -->
+                <div class="flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-2xl bg-emerald-900 text-gold-400 flex items-center justify-center shrink-0 shadow-sm">
+                        <i class="fa-regular fa-calendar-days text-lg"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-gold-600">Tanggal</p>
+                        <p class="font-serif text-lg font-bold text-emerald-950">Sabtu, 26 Desember 2026</p>
+                        <p class="text-xs text-emerald-700/80">(26-12-2026)</p>
+                    </div>
+                </div>
+
+                <!-- Waktu -->
+                <div class="flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-2xl bg-emerald-900 text-gold-400 flex items-center justify-center shrink-0 shadow-sm">
+                        <i class="fa-regular fa-clock text-lg"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-gold-600">Pukul</p>
+                        <p class="font-serif text-lg font-bold text-emerald-950">09:00 WIB - Selesai</p>
+                    </div>
+                </div>
+
+                <!-- Lokasi -->
+                <div class="flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-2xl bg-emerald-900 text-gold-400 flex items-center justify-center shrink-0 shadow-sm">
+                        <i class="fa-solid fa-location-dot text-lg"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-gold-600">Lokasi Acara</p>
+                        <p class="font-semibold text-base text-emerald-950 leading-snug">JL. MANGGA DUA 8 RT 11 RW 05</p>
+                    </div>
+                </div>
+
+                <!-- Tombol Aksi Lokasi & Kalender -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-cream-200">
+                    <a href="https://www.google.com/maps/search/?api=1&query=JL.+MANGGA+DUA+8+RT+11+RW+05" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-emerald-900 text-cream-50 font-semibold text-sm hover:bg-emerald-800 transition shadow-sm">
+                        <i class="fa-solid fa-map-location-dot text-gold-400"></i>
+                        Buka Google Maps
+                    </a>
+                    <button id="save-calendar-btn" type="button" class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-cream-100 text-emerald-900 border border-gold-500/40 font-semibold text-sm hover:bg-gold-100/60 transition">
+                        <i class="fa-regular fa-calendar-plus text-gold-600"></i>
+                        Simpan ke Kalender
+                    </button>
+                </div>
+
+                <!-- Tombol Link Undangan Tambahan (Opsional) -->
+                <a href="https://indoinvite.com/s/1666584/undangan?kpd=Penerima+3" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-2xl bg-white text-emerald-800 border border-emerald-200 text-xs font-semibold hover:bg-emerald-50 transition">
+                    <i class="fa-solid fa-arrow-up-right-from-square text-gold-600"></i>
+                    Buka Link Undangan Lengkap Tambahan
+                </a>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 4. STATISTIK TOTAL TAMU (REAL-TIME)        -->
+        <!-- ========================================== -->
+        <section id="statistik" class="px-5 py-6">
+            <div class="text-center mb-5">
+                <p class="uppercase tracking-[0.25em] text-[11px] font-semibold text-gold-600 mb-1">Kehadiran Real-Time</p>
+                <h3 class="font-serif text-2xl font-bold text-emerald-900">Ringkasan Tamu</h3>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="bg-white border border-cream-200 rounded-2xl p-4 text-center shadow-sm">
+                    <p class="text-[11px] font-semibold text-emerald-700/80 mb-1">Total Respon</p>
+                    <p id="stat-total" class="font-serif text-2xl font-bold text-emerald-950">0</p>
+                    <p class="text-[10px] text-emerald-700/60">Konfirmasi</p>
+                </div>
+                <div class="bg-emerald-900 text-cream-50 border border-emerald-800 rounded-2xl p-4 text-center shadow-sm">
+                    <p class="text-[11px] font-semibold text-gold-400 mb-1">Tamu Hadir</p>
+                    <p id="stat-hadir" class="font-serif text-2xl font-bold text-cream-50">0</p>
+                    <p class="text-[10px] text-cream-200/80">Total Orang</p>
+                </div>
+                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-center shadow-sm">
+                    <p class="text-[11px] font-semibold text-amber-800 mb-1">Ragu-ragu</p>
+                    <p id="stat-ragu" class="font-serif text-2xl font-bold text-amber-900">0</p>
+                    <p class="text-[10px] text-amber-700/70">Respon</p>
+                </div>
+                <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4 text-center shadow-sm">
+                    <p class="text-[11px] font-semibold text-rose-800 mb-1">Tidak Hadir</p>
+                    <p id="stat-tidak" class="font-serif text-2xl font-bold text-rose-900">0</p>
+                    <p class="text-[10px] text-rose-700/70">Respon</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 5. FORM RSVP & UCAPAN                      -->
+        <!-- ========================================== -->
+        <section id="rsvp" class="px-5 py-6">
+            <div class="bg-white rounded-3xl shadow-md border border-cream-200 p-6">
+                <div class="text-center mb-6">
+                    <p class="uppercase tracking-[0.25em] text-[11px] font-semibold text-gold-600 mb-1">Konfirmasi & Doa</p>
+                    <h3 class="font-serif text-2xl font-bold text-emerald-900">RSVP Kehadiran</h3>
+                    <p class="text-xs text-emerald-700/80 mt-1">Mohon isi konfirmasi kehadiran & doa terbaik untuk Akmal Zuhair Nazwan</p>
+                </div>
+
+                <form id="rsvp-form" class="space-y-4">
+                    <!-- Nama Lengkap -->
+                    <div>
+                        <label for="guest-name" class="block text-xs font-semibold text-emerald-900 mb-1.5">Nama Lengkap <span class="text-rose-600">*</span></label>
+                        <input id="guest-name" type="text" required placeholder="Contoh: Bpk. Ahmad & Keluarga" class="w-full px-4 py-3 rounded-2xl bg-cream-50 border border-cream-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-800/30 focus:border-emerald-800 transition">
+                    </div>
+
+                    <!-- Status Kehadiran -->
+                    <div>
+                        <label for="guest-status" class="block text-xs font-semibold text-emerald-900 mb-1.5">Status Kehadiran <span class="text-rose-600">*</span></label>
+                        <select id="guest-status" class="w-full px-4 py-3 rounded-2xl bg-cream-50 border border-cream-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-800/30 focus:border-emerald-800 transition">
+                            <option value="Hadir">Hadir</option>
+                            <option value="Ragu-ragu">Ragu-ragu</option>
+                            <option value="Tidak Hadir">Tidak Hadir</option>
+                        </select>
+                    </div>
+
+                    <!-- Jumlah Orang -->
+                    <div id="count-wrapper">
+                        <label for="guest-count" class="block text-xs font-semibold text-emerald-900 mb-1.5">Jumlah Orang yang Hadir</label>
+                        <input id="guest-count" type="number" min="1" max="20" value="1" class="w-full px-4 py-3 rounded-2xl bg-cream-50 border border-cream-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-800/30 focus:border-emerald-800 transition">
+                    </div>
+
+                    <!-- Ucapan & Doa -->
+                    <div>
+                        <label for="guest-message" class="block text-xs font-semibold text-emerald-900 mb-1.5">Ucapan & Doa</label>
+                        <textarea id="guest-message" rows="3" placeholder="Tulis ucapan dan doa terbaik untuk Akmal Zuhair Nazwan..." class="w-full px-4 py-3 rounded-2xl bg-cream-50 border border-cream-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-800/30 focus:border-emerald-800 transition resize-none"></textarea>
+                    </div>
+
+                    <!-- Tombol Kirim -->
+                    <button id="submit-rsvp-btn" type="submit" class="w-full py-3.5 px-6 rounded-2xl bg-emerald-900 text-cream-50 font-semibold text-sm shadow-md hover:bg-emerald-800 active:scale-[0.99] transition flex items-center justify-center gap-2 disabled:opacity-60">
+                        <i class="fa-regular fa-paper-plane text-gold-400"></i>
+                        <span>Kirim Konfirmasi & Ucapan</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 6. DAFTAR (LIST) TAMU & UCAPAN REAL-TIME   -->
+        <!-- ========================================== -->
+        <section id="daftar-tamu" class="px-5 py-6">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <p class="uppercase tracking-[0.2em] text-[10px] font-semibold text-gold-600">Real-Time List</p>
+                    <h3 class="font-serif text-xl font-bold text-emerald-900">Daftar Tamu & Doa</h3>
+                </div>
+                <span id="filtered-count-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-100 text-emerald-900">0 Tamu</span>
+            </div>
+
+            <!-- Pencarian -->
+            <div class="relative mb-3">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-emerald-700/60 text-sm"></i>
+                <input id="search-guest" type="text" placeholder="Cari nama tamu..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white border border-cream-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500/40 focus:border-gold-500">
+            </div>
+
+            <!-- Filter Status -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-2 mb-4 no-scrollbar">
+                <button type="button" data-filter="Semua" class="filter-btn shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold bg-emerald-900 text-cream-50 transition">Semua</button>
+                <button type="button" data-filter="Hadir" class="filter-btn shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-cream-300 text-emerald-900 hover:bg-emerald-50 transition">Hadir</button>
+                <button type="button" data-filter="Ragu-ragu" class="filter-btn shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-cream-300 text-emerald-900 hover:bg-amber-50 transition">Ragu-ragu</button>
+                <button type="button" data-filter="Tidak Hadir" class="filter-btn shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-cream-300 text-emerald-900 hover:bg-rose-50 transition">Tidak Hadir</button>
+            </div>
+
+            <!-- Container Daftar Tamu -->
+            <div id="guest-list" class="space-y-3 max-h-[420px] overflow-y-auto pr-1 guest-scroll">
+                <div class="text-center py-8 bg-white rounded-2xl border border-dashed border-cream-300">
+                    <i class="fa-solid fa-spinner fa-spin text-gold-500 text-xl mb-2"></i>
+                    <p class="text-xs text-emerald-800/70">Memuat daftar tamu...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 7. PENUTUP & BAGIKAN UNDANGAN              -->
+        <!-- ========================================== -->
+        <section class="px-6 pt-8 pb-10 text-center">
+            <div class="bg-emerald-pattern text-cream-50 rounded-3xl p-6 shadow-md">
+                <p class="text-xs sm:text-sm leading-relaxed text-cream-100/90 mb-4">
+                    Merupakan suatu kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan untuk hadir di acara kami. Mohon maaf perihal undangan hanya dibagikan melalui pesan ini. Terima kasih banyak atas perhatiannya.
+                </p>
+                <div class="gold-divider mb-4">
+                    <i class="fa-solid fa-diamond text-[8px] text-gold-400"></i>
+                </div>
+                <p class="font-display italic text-lg text-gold-400 mb-5">Wassalamu’alaikum Warahmatullahi Wabarakatuh</p>
+
+                <!-- Tombol Salin / Bagikan Link -->
+                <button id="share-btn" type="button" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gold-500 text-emerald-950 font-bold text-xs tracking-wide hover:bg-gold-400 transition shadow">
+                    <i class="fa-solid fa-share-nodes"></i>
+                    <span>Salin / Bagikan Link Undangan</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Navigasi Bawah Mengambang -->
+        <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-[440px] bg-emerald-950/90 backdrop-blur-md border border-gold-500/30 rounded-full px-3 py-2 shadow-2xl flex items-center justify-around text-cream-200 text-[11px] font-medium">
+            <a href="#acara" class="flex flex-col items-center gap-1 px-3 py-1 rounded-full hover:text-gold-400 transition">
+                <i class="fa-regular fa-calendar-check text-sm"></i>
+                <span>Acara</span>
+            </a>
+            <a href="#statistik" class="flex flex-col items-center gap-1 px-3 py-1 rounded-full hover:text-gold-400 transition">
+                <i class="fa-solid fa-chart-simple text-sm"></i>
+                <span>Total</span>
+            </a>
+            <a href="#rsvp" class="flex flex-col items-center gap-1 px-3 py-1 rounded-full hover:text-gold-400 transition">
+                <i class="fa-regular fa-pen-to-square text-sm"></i>
+                <span>RSVP</span>
+            </a>
+            <a href="#daftar-tamu" class="flex flex-col items-center gap-1 px-3 py-1 rounded-full hover:text-gold-400 transition">
+                <i class="fa-solid fa-users text-sm"></i>
+                <span>Tamu</span>
+            </a>
+        </nav>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- SCRIPT: UI, COUNTDOWN, KALENDER & FIREBASE -->
+    <!-- ========================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // 1. Utility: Toast Notification
+        let toastTimer = null;
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+            toastMsg.textContent = message;
+            toastIcon.className = isError
+                ? 'fa-solid fa-circle-exclamation text-rose-400 text-base'
+                : 'fa-solid fa-circle-check text-gold-400 text-base';
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-[-20px]');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-[-20px]');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 3200);
+        }
+
+        // 2. Ambil Nama Tamu dari Parameter URL (?to= atau ?kpd=)
+        function initGuestNameFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            const rawName = params.get('to') || params.get('kpd');
+            if (rawName && rawName.trim() !== '') {
+                const cleanName = decodeURIComponent(rawName.replace(/\+/g, ' '));
+                document.getElementById('cover-guest-name').textContent = cleanName;
+                document.getElementById('hero-guest-name').textContent = cleanName;
+                document.getElementById('guest-name').value = cleanName;
+            }
+        }
+        initGuestNameFromUrl();
+
+        // 3. Tombol Buka Undangan
+        document.getElementById('open-invitation-btn').addEventListener('click', () => {
+            document.getElementById('cover-screen').classList.add('hidden-cover');
+        });
+
+        // 4. Hitung Mundur (Countdown Timer ke 26 Des 2026 09:00 WIB)
+        const targetDate = new Date('2026-12-26T09:00:00+07:00').getTime();
+        function updateCountdown() {
+            const now = Date.now();
+            const diff = targetDate - now;
+            if (diff <= 0) {
+                document.getElementById('cd-days').textContent = '00';
+                document.getElementById('cd-hours').textContent = '00';
+                document.getElementById('cd-minutes').textContent = '00';
+                document.getElementById('cd-seconds').textContent = '00';
+                const statusEl = document.getElementById('cd-status');
+                statusEl.textContent = 'Alhamdulillah, acara sedang berlangsung / telah selesai.';
+                statusEl.classList.remove('hidden');
+                return;
+            }
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((diff % (1000 * 60)) / 1000);
+            document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+            document.getElementById('cd-minutes').textContent = String(m).padStart(2, '0');
+            document.getElementById('cd-seconds').textContent = String(s).padStart(2, '0');
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // 5. Simpan ke Kalender (.ics)
+        document.getElementById('save-calendar-btn').addEventListener('click', () => {
+            const icsContent = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//Undangan Digital//Khitanan Akmal Zuhair Nazwan//ID',
+                'BEGIN:VEVENT',
+                'DTSTART:20261226T020000Z',
+                'DTEND:20261226T060000Z',
+                'SUMMARY:Walimatul Khitan - Akmal Zuhair Nazwan',
+                'DESCRIPTION:Acara Khitanan Akmal Zuhair Nazwan. Pukul 09:00 WIB - Selesai.',
+                'LOCATION:JL. MANGGA DUA 8 RT 11 RW 05',
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Khitanan-Akmal-Zuhair-Nazwan.ics';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('File kalender (.ics) berhasil diunduh!');
+        });
+
+        // 6. Tombol Bagikan / Salin Link
+        document.getElementById('share-btn').addEventListener('click', () => {
+            const shareUrl = window.location.href;
+            const shareText = `Undangan Walimatul Khitan Akmal Zuhair Nazwan\nSabtu, 26 Desember 2026 | 09:00 WIB - Selesai\nJL. MANGGA DUA 8 RT 11 RW 05\n\nBuka undangan: ${shareUrl}`;
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Undangan Khitanan Akmal Zuhair Nazwan',
+                    text: shareText,
+                    url: shareUrl
+                }).catch(() => {});
+            } else {
+                const tempInput = document.createElement('textarea');
+                tempInput.value = shareUrl;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast('Link undangan berhasil disalin!');
+            }
+        });
+
+        // 7. Toggle Input Jumlah Orang berdasarkan Status
+        const statusSelect = document.getElementById('guest-status');
+        const countWrapper = document.getElementById('count-wrapper');
+        const countInput = document.getElementById('guest-count');
+        statusSelect.addEventListener('change', () => {
+            if (statusSelect.value === 'Hadir') {
+                countWrapper.classList.remove('opacity-50', 'pointer-events-none');
+                countInput.disabled = false;
+                if (!countInput.value || Number(countInput.value) < 1) countInput.value = 1;
+            } else {
+                countWrapper.classList.add('opacity-50', 'pointer-events-none');
+                countInput.disabled = true;
+            }
+        });
+
+        // 8. State Daftar Tamu & Filter
+        let allGuests = [];
+        let activeFilter = 'Semua';
+        let searchQuery = '';
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatRelativeTime(ts) {
+            if (!ts) return 'Baru saja';
+            const date = typeof ts.toDate === 'function' ? ts.toDate() : new Date(ts);
+            const diffSec = Math.floor((Date.now() - date.getTime()) / 1000);
+            if (diffSec < 60) return 'Baru saja';
+            if (diffSec < 3600) return `${Math.floor(diffSec / 60)} menit lalu`;
+            if (diffSec < 86400) return `${Math.floor(diffSec / 3600)} jam lalu`;
+            return date.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+        }
+
+        function renderStats() {
+            const totalRespon = allGuests.length;
+            let totalHadirOrang = 0;
+            let totalRagu = 0;
+            let totalTidak = 0;
+
+            allGuests.forEach(g => {
+                if (g.status === 'Hadir') {
+                    totalHadirOrang += Number(g.count) || 1;
+                } else if (g.status === 'Ragu-ragu') {
+                    totalRagu += 1;
+                } else if (g.status === 'Tidak Hadir') {
+                    totalTidak += 1;
+                }
+            });
+
+            document.getElementById('stat-total').textContent = totalRespon;
+            document.getElementById('stat-hadir').textContent = totalHadirOrang;
+            document.getElementById('stat-ragu').textContent = totalRagu;
+            document.getElementById('stat-tidak').textContent = totalTidak;
+        }
+
+        function renderGuestList() {
+            const listEl = document.getElementById('guest-list');
+            const filtered = allGuests.filter(g => {
+                const matchFilter = activeFilter === 'Semua' || g.status === activeFilter;
+                const matchSearch = (g.name || '').toLowerCase().includes(searchQuery.toLowerCase());
+                return matchFilter && matchSearch;
+            });
+
+            document.getElementById('filtered-count-badge').textContent = `${filtered.length} Tamu`;
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center py-8 bg-white rounded-2xl border border-dashed border-cream-300 px-4">
+                        <i class="fa-regular fa-face-smile text-gold-500 text-2xl mb-2"></i>
+                        <p class="text-xs font-medium text-emerald-900">Belum ada data tamu yang cocok.</p>
+                        <p class="text-[11px] text-emerald-700/70 mt-1">Jadilah yang pertama mengisi RSVP & doa di atas!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(g => {
+                let badgeClass = 'bg-emerald-100 text-emerald-900 border-emerald-200';
+                let badgeIcon = 'fa-circle-check';
+                if (g.status === 'Ragu-ragu') {
+                    badgeClass = 'bg-amber-100 text-amber-900 border-amber-200';
+                    badgeIcon = 'fa-circle-question';
+                } else if (g.status === 'Tidak Hadir') {
+                    badgeClass = 'bg-rose-100 text-rose-900 border-rose-200';
+                    badgeIcon = 'fa-circle-xmark';
+                }
+                const orangText = g.status === 'Hadir' ? ` (${Number(g.count) || 1} orang)` : '';
+                const messageHtml = g.message
+                    ? `<p class="text-xs text-emerald-950/85 mt-2 bg-cream-50 rounded-xl p-2.5 border border-cream-200 leading-relaxed">"${escapeHtml(g.message)}"</p>`
+                    : '';
+
+                return `
+                    <div class="bg-white rounded-2xl p-4 border border-cream-200 shadow-sm">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <p class="font-semibold text-sm text-emerald-950">${escapeHtml(g.name)}</p>
+                                <p class="text-[10px] text-emerald-700/70 mt-0.5"><i class="fa-regular fa-clock mr-1"></i>${formatRelativeTime(g.createdAt)}</p>
+                            </div>
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-semibold border shrink-0 ${badgeClass}">
+                                <i class="fa-solid ${badgeIcon}"></i>
+                                ${escapeHtml(g.status)}${orangText}
+                            </span>
+                        </div>
+                        ${messageHtml}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Event Filter & Search
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeFilter = btn.dataset.filter;
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.className = 'filter-btn shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-cream-300 text-emerald-900 hover:bg-emerald-50 transition';
+                });
+                btn.className = 'filter-btn shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold bg-emerald-900 text-cream-50 transition';
+                renderGuestList();
+            });
+        });
+
+        document.getElementById('search-guest').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderGuestList();
+        });
+
+        // 9. Inisialisasi Firebase Firestore (Real-Time)
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        let db = null;
+        let currentUser = null;
+
+        async function initFirebase() {
+            try {
+                if (typeof __firebase_config === 'undefined') {
+                    // Fallback jika dibuka di luar environment preview tanpa config
+                    document.getElementById('guest-list').innerHTML = `
+                        <div class="text-center py-6 bg-amber-50 rounded-2xl border border-amber-200 px-4">
+                            <p class="text-xs text-amber-900 font-medium">Mode pratinjau lokal aktif. Data yang Anda kirim akan langsung tampil di daftar.</p>
+                        </div>
+                    `;
+                    return;
+                }
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                const auth = getAuth(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+
+                if (!currentUser) return;
+
+                const rsvpColRef = collection(db, 'artifacts', appId, 'public', 'data', 'khitanan_akmal_rsvp');
+                onSnapshot(
+                    rsvpColRef,
+                    (snapshot) => {
+                        const items = [];
+                        snapshot.forEach((docSnap) => {
+                            items.push({ id: docSnap.id, ...docSnap.data() });
+                        });
+                        // Urutkan terbaru di atas di sisi klien
+                        items.sort((a, b) => {
+                            const tA = a.createdAt?.toMillis ? a.createdAt.toMillis() : (a.clientTime || 0);
+                            const tB = b.createdAt?.toMillis ? b.createdAt.toMillis() : (b.clientTime || 0);
+                            return tB - tA;
+                        });
+                        allGuests = items;
+                        renderStats();
+                        renderGuestList();
+                    },
+                    (error) => {
+                        console.error('Gagal memuat RSVP:', error);
+                        showToast('Gagal memuat daftar tamu real-time.', true);
+                    }
+                );
+            } catch (err) {
+                console.error('Firebase init error:', err);
+                showToast('Terjadi kendala saat menghubungkan ke server.', true);
+            }
+        }
+        initFirebase();
+
+        // 10. Submit Form RSVP
+        document.getElementById('rsvp-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const submitBtn = document.getElementById('submit-rsvp-btn');
+            const name = document.getElementById('guest-name').value.trim();
+            const status = document.getElementById('guest-status').value;
+            const count = status === 'Hadir' ? Math.max(1, parseInt(document.getElementById('guest-count').value, 10) || 1) : 0;
+            const message = document.getElementById('guest-message').value.trim();
+
+            if (!name) {
+                showToast('Mohon isi Nama Lengkap terlebih dahulu.', true);
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Mengirim...</span>';
+
+            try {
+                if (db && currentUser) {
+                    const rsvpColRef = collection(db, 'artifacts', appId, 'public', 'data', 'khitanan_akmal_rsvp');
+                    await addDoc(rsvpColRef, {
+                        name,
+                        status,
+                        count,
+                        message,
+                        userId: currentUser.uid,
+                        clientTime: Date.now(),
+                        createdAt: serverTimestamp()
+                    });
+                } else {
+                    allGuests.unshift({
+                        id: String(Date.now()),
+                        name,
+                        status,
+                        count,
+                        message,
+                        createdAt: new Date()
+                    });
+                    renderStats();
+                    renderGuestList();
+                }
+
+                showToast('Terima kasih! Konfirmasi & ucapan Anda telah tersimpan.');
+                document.getElementById('guest-message').value = '';
+                document.getElementById('daftar-tamu').scrollIntoView({ behavior: 'smooth' });
+            } catch (err) {
+                console.error('Error submitting RSVP:', err);
+                showToast('Maaf, gagal menyimpan konfirmasi. Coba lagi.', true);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fa-regular fa-paper-plane text-gold-400"></i><span>Kirim Konfirmasi & Ucapan</span>';
+            }
+        });
+    </script>
+</body>
+</html>
